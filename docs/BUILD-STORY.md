@@ -1,6 +1,6 @@
 # Build story
 
-How Stamp Rally JLPT was built, from the first idea to v2.1. Built by Asell Silva with Claude (Anthropic) as the
+How Stamp Rally JLPT was built, from the first idea to the web app in testing (web-v0.2.5). Built by Asell Silva with Claude (Anthropic) as the
 engineer: Asell set the goals, made the product and design calls and tested each phase; Claude wrote the code, content
 pipeline and tests. Dates are 2026. Exact dates before 2 December were not recorded, so that stretch is given as a range.
 
@@ -62,3 +62,41 @@ A full check of the learning content and progression. Found and fixed, among oth
 - A full copy of progress is kept online each day for 14 days and can be restored from Settings → Your data.
 - A save that loses progress can't shrink the day's copy, and a Reset or Restore can itself be undone.
 - Tested: the 14-day limit, removing old copies, and repairing the list of copies.
+
+## 11. Phase 0: one core, two apps (10 December)
+- The commercial version became a web app that installs on phones and computers. To avoid two codebases, the desktop app
+  and the web app are built from the same core; only a thin layer for sign-in and saving differs.
+- A test pipeline (GitHub Actions) runs every check on every push and deploys to **beta**. **Stable**, the version
+  students use, only changes when a GitHub release is published.
+
+## 12. Phase 1–2: accounts, phones and offline (10–11 December)
+- Sign in with Google; progress saved to the account, with the same grow-only merge and daily safety copies.
+- Phone layout with a bottom bar; two devices per account, enforced by the database's own rules.
+- Works offline, with reminder pop-ups sent by a free scheduled sender, even when the app is closed.
+- Free trial built into the app; the full course is only sent by the server to accounts that have it, and the pipeline
+  fails if any paid content leaks into the public files.
+- A People page for the owner: who uses the app, tester access, and freeing device places.
+
+## 13. Phase 3: the shop (11–13 December)
+- Founding price for the first buyers, class codes that give a discount and credit the school, bank transfer confirmed by
+  the owner, and card checkout through PayHere (switched on once a domain is bought).
+- Sign in with email as well as Google; one account per email even if it's used both ways.
+- Rules made airtight with tests: a code added after ordering replaces the unpaid order, the last founding seat can't be
+  taken twice, and unpaid orders can hold only a few seats at once.
+
+## 14. Testers' feedback and a deep check (12–13 December)
+- A tester heard がくせい pronounced wrongly. Single words had been recorded like sentence fragments (silent vowels, split
+  pitch). Words are now recorded as one unit with their dictionary pitch; about 1,000 clips were re-recorded.
+- A tester saw the Home screen before first-time setup on a slow connection; setup now opens first, with a short wait.
+- A full review then fixed: kanji drawn in Chinese shapes on some phones, phone autocorrect in answer boxes, sound-alike
+  words sharing one clip, three duplicate words, very small phones, and Sign out losing unsaved study.
+- Lesson learned: checks that compare letters can't hear sound. Every report now lists what couldn't be checked.
+
+## 15. Phase 4: staying in touch (13–15 December)
+- Notices from the owner on every student's Home screen, a short "What's new" after updates, a welcome-back plan after
+  missed days, and **Report a problem** on every card, sent with the app version and device.
+- A one-page website with prices, refunds and terms, its prices filled in from the shop's own numbers.
+- Calendar file with step-by-step help for Google Calendar, Outlook and Apple Calendar.
+- "Keep me signed in", off by default, so a shared computer doesn't stay signed in.
+- Found on the way: Sign out could hang forever when a browser blocked the app's offline helper. Fixed and tested.
+
