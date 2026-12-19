@@ -30,7 +30,7 @@ I built Stamp Rally for my own JLPT N5 exam (July 2027), and it's now becoming a
 | **A planner that keeps you on pace** | Weekly study blocks and days off. The daily pace for new items adapts to your exam date. Add it all to Google Calendar, Outlook or Apple Calendar. |
 | **Exam-style practice** | Listening in four N5 question types, 25 reading passages, and timed mock exams scored like the real test. |
 | **A reason to come back** | A Japanese *stamp rally*: pass a chapter test, collect its stamp, unlock rewards. Plus streaks, stats and a welcome-back plan after time away. |
-| **Recorded Japanese voice** | 1,405 pre-recorded lines with natural pitch, so audio sounds the same on every phone and computer. |
+| **Recorded Japanese voice** | 1,451 pre-recorded lines with natural pitch, so audio sounds the same on every phone and computer. |
 | **Reminders** | Pop-ups at your study times, on phone and computer, even when the app is closed. |
 | **Phone and computer** | One app, laid out for each screen. Works offline and syncs when you're back online. |
 | **Buying and schools** | Free trial, founding price for the first buyers, class codes, bank transfer now and card payment coming. |
@@ -40,7 +40,9 @@ I built Stamp Rally for my own JLPT N5 exam (July 2027), and it's now becoming a
 
 | Kana | Kanji | Words | Grammar points | Reading passages | Listening questions | Chapters |
 |---|---|---|---|---|---|---|
-| all | 103 | 672 | 168 | 25 | 42 | 53 |
+| all | 103 | 692 | 70 | 25 | 42 | 56 |
+
+The course covers every N5 kanji and every word on the standard N5 list, plus greetings and set phrases. It runs in the order that is easiest to pick up: greetings first, then the most useful kanji and words; grammar never uses a form before it is taught; reading passages go from easiest to hardest.
 
 ## Screens
 
@@ -127,7 +129,7 @@ function grow(l, r) {
 
 **A tester heard one word wrong, so every word was re-recorded.** A tester reported that がくせい (student) sounded wrong. The cause: single words were recorded as if they were sentence fragments, so some vowels went silent and the pitch split in the wrong places. The fix rebuilt how words are recorded, using each word's dictionary pitch as one unit, and about 1,000 clips were re-recorded. The checks had only compared letters, which is why they missed it. Now anything a test can't hear or feel (sound, a real phone, a slow network, real payments) is listed as "not checked" in every report.
 
-**Content is checked, not trusted.** Audits fixed a wrong meaning, questions where two words share a reading, kanji shown before they're taught (now with furigana that fades as you learn each kanji), duplicate words, and 181 generated readings checked one by one. Every recorded voice line is checked against the course's own readings.
+**Content is checked, not trusted.** Audits fixed a wrong meaning, questions where two words share a reading, kanji shown before they're taught (now with furigana that fades as you learn each kanji), duplicate words, 181 generated readings checked one by one, and the course order: a check fails any update where a kanji or a grammar form appears before it is taught. Every recorded voice line is checked against the course's own readings.
 
 **Tested on every push:**
 
@@ -135,7 +137,7 @@ function grow(l, r) {
 |---|---|
 | Secret scan, lint, build | No keys in the code; 0 lint errors |
 | Unit and server tests (Node) | 93 / 93: learning engine, answers in every spelling, shop and payments, reminders |
-| Voice | Every one of the 1,405 lines is present and matches the course's reading |
+| Voice | Every one of the 1,451 lines is present and matches the course's reading |
 | Trial lock | No paid content in the public files |
 | Database rules | Who can read and write what, including the two-device limit |
 | Browser tests (Playwright) | Features, end-to-end study, music, and the web app in 24 sections: sign-in, offline, buying, reports, notices, calendar |

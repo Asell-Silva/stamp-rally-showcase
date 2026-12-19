@@ -100,3 +100,12 @@ A full check of the learning content and progression. Found and fixed, among oth
 - "Keep me signed in", off by default, so a shared computer doesn't stay signed in.
 - Found on the way: Sign out could hang forever when a browser blocked the app's offline helper. Fixed and tested.
 
+## 16. A clearer course order (19 December)
+- Checked the course against the N5 kanji and word lists and three N5 grammar lists. All kanji and words were there, but
+  greetings and set phrases were missing, and 11 grammar points that at least two lists agree on (ので, んです,
+  ほうがいい, たことがある…) were added.
+- The order made learning harder: はい and 食べる came in the last round, and 71 grammar lines used grammar taught later.
+  Kanji now go by usefulness (numbers, days, people and school first), core words come early, polite verbs come before
+  particles, and readings open from easiest to hardest.
+- Grammar lines using later grammar: 71 → 0. A new check fails any update that brings one back.
+- Every card kept its ID, so nobody lost progress.
